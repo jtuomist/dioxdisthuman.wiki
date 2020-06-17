@@ -26,12 +26,20 @@ POP intake is defined in the Ritter et al. model.
 
 `I(t) = U * A * W(t) * E(y) * P(t),`
 
-where I(t) is the individual POP intake at age t, U is a constant for unit conversion, A is the absorbed fraction, W is body weight (kg), E(y) is a reference daily exposure (ng/kg/d) at year y, and P is a proportionality factor adapting E to younger ages according to [Alcock et al., 2000](https://doi.org/10.1016/S0269-7491(99)00298-5). (Or should we use the EFSA risk assessment modelling instead?)
+where I(t) is the individual POP intake at age t, U is a constant for unit conversion, A is the absorbed fraction of the POP, W is body weight (kg), E(y) is a reference daily exposure (ng/kg/d) at year y, and P is a proportionality factor adapting E to younger ages according to [Alcock et al., 2000](https://doi.org/10.1016/S0269-7491(99)00298-5). (Or should we use the EFSA risk assessment modelling instead?)
 
 Based on this examination, we should use body burden rather than concentration as our variable of interest, as the model becomes simpler. This also means that the measured concentrations need to be converted to body burdens based on data about weight, height, BMI, leptin concentration, impedance, and other measurements available. This is a separate model that will be described later.
 
 In the toxicokinetic model we need the following data.
 * C(t): concentrations of the POPs at individual level, possibly at different time points.
-* k: elimination constant for each POP. This can also be evaluated in the model, using Ritter et al estimates as priors.
+* k: elimination constant for each POP. This can also be evaluated in the model, using Ritter et al estimates as priors. Or are there good published k estimates available?
 * W(t): body weight of an individual. Comes from LASERI data. (Do we need average assumptions?)
-* M(t): 
+* M(t): lipid mass of an individual. Comes from a separate model.
+* A: absorption fraction for each POP. Typically close to 1, but more precise data is probably available.
+* E(y): reference daily exposure at year y. This should be described parametrically with a few parameters, e.g. ax exp(-bx), where b is the decreasing parameter, a is adjusted to achieve relevant values, and x is years from a timpoint that resembles the start of the production of that POP. This curve shape does probably not reflect the increasing part very well, but that is less important for modelling recent or current concentrations.
+* P(t): age-specific factor adjusting reference exposure. Should we include breast feeding here? And should we include individual variation of amount of breast feeding? Yes we should, if that makes a difference for conclusions.
+
+### How to model lipid mass of an individual?
+
+There must be a straightforward equation for this. The minimum data is probably weight and height (and therefore BMI), but further examination should be done to identify an optimal model if more data is available.
+
