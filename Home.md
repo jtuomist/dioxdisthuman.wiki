@@ -30,6 +30,12 @@ POP intake is defined in the Ritter et al. model as
 
 where I(t) is the individual POP intake at age t (ng/d), U is a constant for unit conversion, A is the absorbed fraction of the POP, W is body weight (kg), E(y) is a reference daily exposure (ng/kg/d) at year y, and P is a proportionality factor adapting E to younger ages according to [Alcock et al., 2000](https://doi.org/10.1016/S0269-7491(99)00298-5). (Or should we use the EFSA risk assessment modelling instead?)
 
+Reference exposure E(y) should be described parametrically with a few parameters, e.g. E(y)=ay exp(-by), where a reflects the timing of the peak and b reflects the rate of decrease after the peak value. However, we want to make parameters intuitive and use this parametrization in R:
+
+`E <- function(y, a, b, c) pmax(0,a*b*exp(1)*(y-c+1/b)*exp(-b*(y-c+1/b))),`
+
+where a is the E(y) at its peak (in ng/d), b is approximately the relative rate of decrease after the peak value (in %/year) and c is the timing of the peak value (in calendar years). The production of the POP starts at c-1/b in this notation. This curve shape does probably not reflect the increasing POP production very well, but that is less important for modelling recent or current concentrations. Also, b is the theoretical relative decreasing rate when y approaches infinity, while the actual relative decreasing rate y years after the production started is b - 1/y. I haven't found an easy way to adjust for that (we can remove that term after the peak but then it would be easier to go for a stepwise linear function instead).
+
 Based on this examination, we should use body burden rather than concentration as our variable of interest, as the model becomes simpler. This also means that the measured concentrations need to be converted to body burdens based on data about weight, height, BMI, leptin concentration, impedance, and other measurements available. This is a separate model that will be described later.
 
 In summary, we need the following data in the toxicokinetic model.
@@ -39,7 +45,7 @@ In summary, we need the following data in the toxicokinetic model.
 * k: elimination constant for each POP. This can also be evaluated in the model, using Ritter et al estimates as priors. Or are there good published k estimates available?
 * W(t): body weight of an individual. Comes from LASERI data. (Do we need average assumptions?)
 * A: absorption fraction for each POP. Typically close to 1, but more precise data is probably available.
-* E(y): reference daily exposure at year y. This should be described parametrically with a few parameters, e.g. ax exp(-bx), where b is the decreasing parameter, a is adjusted to achieve relevant values, and x is years from a timepoint that resembles the start of the production of that POP. This curve shape does probably not reflect the increasing part very well, but that is less important for modelling recent or current concentrations.
+* E(y): reference daily exposure at year y. 
 * P(t): age-specific factor adjusting reference exposure. Should we include breast feeding here? And should we include individual variation of amount of breast feeding? Yes we should, if that makes a difference for conclusions.
 
 ### How to model lipid mass of an individual?
