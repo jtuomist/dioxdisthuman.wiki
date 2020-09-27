@@ -38,9 +38,14 @@ and with the intake model
 
 `B(i,t,y) = B(t-1) -k*B(t-1) +  U * A * W(i,t-1) * E(y-1,a,b,c) * P(t-1),`
 
+and for 1980 and 2001, there are observations of C:
+
+`C(i,t,y) = B(i,t,y) / M(i,t).`
+
 Only average breast feeding is included here in P. That will require an improved model, because there is data available for individual estimation.
-* These variables will come from data: U, A, W, c, P.
+* These variables will come from data: U, A, W, c, P, M (with some simple fat model).
 * The distributions of these variables will be estimated from the model: k, a, P.
+* The dependent observed variable is C.
 
 #### Constant intake (secondary choice)
 
@@ -66,8 +71,8 @@ In summary, we need the following data in the toxicokinetic model.
 * W(t): body weight of an individual. Comes from LASERI data. (Do we need average assumptions?)
 * A: absorption fraction for each POP. Typically close to 1, but more precise data is probably available.
 * E(y,a,b,c): reference daily exposure at year y. 
-** a: intake at the peak year c
-** b: decrease rate of the exposure
+* a: intake at the peak year c
+* b: decrease rate of the exposure
 * P(t): age-specific factor adjusting reference exposure. Should we include breast feeding here? And should we include individual variation of amount of breast feeding? Yes we should, if that makes a difference for conclusions.
 
 ### How to model lipid mass of an individual?
