@@ -79,3 +79,8 @@ In summary, we need the following data in the toxicokinetic model.
 
 There must be a straightforward equation for this. The minimum data is probably weight and height (and therefore BMI), but further examination should be done to identify an optimal model if more data is available.
 
+### Data about parameters
+
+* R.E. Alcock, A.J. Sweetman, Ching-Yi Juan, K.C. Jones. A generic model of human lifetime exposure to persistent organic contaminants: development and application to PCB-101. Environmental Pollution Volume 110, Issue 2, November 2000, Pages 253-265. https://doi.org/10.1016/S0269-7491(99)00298-5
+* Roland Ritter, Martin Scheringer, Matthew MacLeod, Claudia Moeckel, Kevin C. Jones, and Konrad Hungerbühler. Intrinsic Human Elimination Half-Lives of Polychlorinated Biphenyls Derived from the Temporal Evolution of Cross-Sectional Biomonitoring Data from the United Kingdom. Environ Health Persp Vol. 119, No. 2, 1 February 2011 https://doi.org/10.1289/ehp.1002211
+
