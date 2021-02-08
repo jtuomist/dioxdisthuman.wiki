@@ -22,6 +22,151 @@ The model estimates congener-specific (PCDD/Fs and PCBs) parameters for several 
 * Laseri data is used to estimate individual body weight and body fat amount trajectories by age. There are several measurements available that may be useful in this. Body weight, BMI, impedance,...?
 ** [Finnish growth curves](http://kasvukayrat.fi/etusivu/) are used as priors in individual trajectories.
 
-# Model technique
+# Modelling technique
 
-The model will be written in R and the Bayesian part will use JAGS package. JAGS also requires a specific sampling software to be installed in the computer. A [previous model](https://github.com/jtuomist/dioxdisthuman/blob/master/Dioxboys_individual_rows.Rmd#L460) about POP estimates in Laseri children will be used as the starting point. 
+The model [Laseri trajectories](https://github.com/jtuomist/dioxdisthuman/blob/master/laseri_trajectories.Rmd) will be written in R and the Bayesian part will use JAGS package. JAGS also requires a specific sampling software to be installed on the computer. A [previous model](https://github.com/jtuomist/dioxdisthuman/blob/master/Dioxboys_individual_rows.Rmd#L460) about POP estimates in Laseri children and [another model](https://github.com/jtuomist/dioxdistfish/blob/master/dioxin_predictions_fish.Rmd) at dioxdistfish repository will be used as examples in the development. 
+
+The code will be written at Github dioxdisthuman repository for good modelling practice, version control, and archiving. All participating researchers will install and learn Git. Git issues will be used as the primary place for discussing the analysis.
+
+All data will be preprocessed from the original files with a code that is also stored at dioxdisthuman. The resulting preprocessed data will be stored in one of the two places depending on the sensitivity: 
+* Opasnet (this requires the OpasnetUtils package) or another open repository for 
+  * full EU-kalat data,
+  * KTL sarcoma study: individual POP profiles without any personal data,
+  * WHO mother's milk studies: individual POP profiles without any personal data?,
+  * Laseri study: individual POP profiles without any personal data?,
+  * full osprey egg data.
+* THL [pubhealth database](https://github.com/jtuomist/dioxdisthuman/blob/master/Dioxboys_individual_rows.Rmd#L173) and its envhealth schema for personal data. This requires the thlConnect package.
+  * KTL sarcoma data about questionnaires and other individual data,
+  * WHO mother's milk study with individual data,
+  * Laseri study with individual data.
+
+# Data structure
+
+This section describes the data structure to be used. 
+
+## KTL sarcoma study
+
+The [variables in the full data](http://en.opasnet.org/w/KTL_Sarcoma_study#Data_management) are listed openly, but the data itself is not openly available. Only the POP concentrations (pg/g fat) are for these compounds: 
+D1234678 
+F1234678
+F1234789
+HD123478
+HD123678
+HD123789
+HF123478
+HF123678
+HF123789
+HF234678
+OCDD
+OCDF
+PD12378
+PF12378
+PF23478
+TCDD2378
+TCDF2378
+toxsum
+WHOTEQ
+There are more congeners that were analysed, but that data needs to be preprocessed first.
+
+## EU-kalat
+
+At the moment, only EU-kalat3 has been preprocessed and is available. It has the following variables available:
+THL_code
+Matrix
+POP
+Fish_species
+Catch_site
+Catch_location
+Catch_date
+Catch_season
+Catch_square
+N_individuals
+Sample_type
+Length_mean_mm
+Weight_mean_g
+Sex
+Age
+Fat_percentage
+Dry_matter_percentage
+POP_concentration
+
+The available POPs include:
+2378TCDD
+12378PeCDD
+123478HCDD
+123678HCDD
+123789HCDD
+1234678HpCDD
+OCDD
+2378TCDF
+12378PeCDF
+23478PeCDF
+123478HCDF
+123678HCDF
+123789HCDF
+234678HCDF
+1234678HpCDF
+1234789HpCDF
+OCDF
+CoPCB77
+CoPCB81
+CoPCB126
+CoPCB169
+PCB18
+PCB28.31
+PCB33
+PCB47
+PCB49
+PCB51
+PCB52
+PCB60
+PCB66
+PCB74
+PCB99
+PCB101
+PCB105
+PCB110
+PCB114
+PCB118
+PCB122
+PCB123
+PCB128
+PCB138
+PCB141
+PCB153
+PCB156
+PCB157
+PCB167
+PCB170
+PCB180
+PCB183
+PCB187
+PCB189
+PCB194
+PCB206
+PCB209
+BDE28
+BDE47
+BDE66
+BDE71
+BDE75
+BDE77
+BDE85
+BDE99
+BDE100
+BDE119
+BDE138
+BDE153
+BDE154
+BDE183
+BDE209
+PBB153
+PFOS
+PFOA
+MBT
+DBT
+TBT
+MPhT
+DPhT
+TPhT
+DOT
