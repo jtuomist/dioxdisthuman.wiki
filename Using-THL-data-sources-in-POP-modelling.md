@@ -1,6 +1,6 @@
 # Data sources
 
-Here we draft a hierarchical Bayesian model that uses the rich POP datasets of THL and connects them in a that facilitates estimation of many key parameters at the same time. Some of the main datasets include
+Here we draft a hierarchical Bayesian model that uses the rich POP datasets of THL and connects them in a way that facilitates estimation of many key parameters at the same time. Some of the main datasets include
 * [KTL sarcoma study](http://en.opasnet.org/w/KTL_Sarcoma_study) contains ca. 1000 adult patients that went for either a sarcoma or appendectomy operation in Southern Finland during 1996 - 1999. Food frequency questionnaire (with a large set of fish-species-specific questions) was obtained from most patients. In addition, ca. 500 patients were measured for their PCDD/F and PCB concentrations from subcutaneous fat samples.
 * [EU-kalat](http://en.opasnet.org/w/EU-kalat) 1-4 is a series of fish monitoring studies from mainly Baltic Sea but also from Finnish lakes between 1999? - 2015?. The fourth study is under planning in 2021. PCDD/Fs and PCBs were measured, and also organotin compounds, and...
 * WHO mother's milk study is a series of studies performed between 1987 and 2015?. # mothers were recruited from Southern and Northern Finland and measured for PCDD/F and PCB concentrations. Also, a questionnaire about ...
@@ -21,6 +21,18 @@ The model estimates congener-specific (PCDD/Fs and PCBs) parameters for several 
 * Laseri data is also used to estimate correlations between the POP concentration (TEQ?) during a sensitive window with observed health status of the child. What health outcomes are available?
 * Laseri data is used to estimate individual body weight and body fat amount trajectories by age. There are several measurements available that may be useful in this. Body weight, BMI, impedance,...?
   * [Finnish growth curves](http://kasvukayrat.fi/etusivu/) are used as priors in individual trajectories.
+
+## Concentration distributions
+
+We estimate concentration distributions of congeners with a lot of measurements below the level of quantification (LOQ). There are two typical approaches, but we attempt something more realistic. The upper-bound approach assumes that if the value cannot be quantified, it equals the quantification limit. The lower-bound approach assumes that the concentration is zero. These are clearly extreme assumptions and produce strange anomalies, which become visible e.g. if you attempt to plot concentration distributions on a log scale.
+
+Our approach assumes that 1) the log-SDs of different congeners are close to each other, 2) the fraction of quantifiable samples truthfully represents the fraction of the concentration distribution that is above the LOQ and 3) the congener profiles of an individual resemble each other, i.e. if other concentrations are high, the unknown concentration is close to LOQ and is they are low, it is closer to zero.
+
+The three assumptions are operationalised as follows. 1) We describe a hyperprior for all POP log-SDs, like a generic  estimate. This is used to describe the congener-specific log-SDs. 2) In JAGS, there is a specific function for truncated distributions. It may directly help to write the code. If that does not work out, we define a distribution of LOQ% using log-SD, log-mean and an error term. Not yet sure how this should be defined mathematically. We may need a combination of a truncated distribution (the actual concentration that was <LOQ follows a multinomial normal distribution with other congeners but must remain <LOQ).
+
+3) In previous models we have seen that because congener concentrations are correlated, also the concentration means are correlated across realisations. However, it is not clear what is the exact mathematical interpretation here, because the correlation is seen between different realisations. If we then pick one realisation and sample congener concentrations in a population, are those correlated across individuals? Probably not. In any case, there is mvnorm function available that describes a multinomial normal distribution. So it describes situations that we need.
+
+Use log-converted concentrations and describe them as multinomial normal distribution.
 
 # Modelling technique
 
