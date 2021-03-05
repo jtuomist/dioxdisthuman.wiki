@@ -4,7 +4,7 @@ Here we draft a hierarchical Bayesian model that uses the rich POP datasets of T
 * [KTL sarcoma study](http://en.opasnet.org/w/KTL_Sarcoma_study) contains ca. 1000 adult patients that went for either a sarcoma or appendectomy operation in Southern Finland during 1996 - 1999. Food frequency questionnaire (with a large set of fish-species-specific questions) was obtained from most patients. In addition, ca. 500 patients were measured for their PCDD/F and PCB concentrations from subcutaneous fat samples.
 * [EU-kalat](http://en.opasnet.org/w/EU-kalat) 1-4 is a series of fish monitoring studies from mainly Baltic Sea but also from Finnish lakes between 1999? - 2015?. The fourth study is under planning in 2021. PCDD/Fs and PCBs were measured, and also organotin compounds, and...
 * WHO mother's milk study is a series of studies performed between 1987 and 2015?. # mothers were recruited from Southern and Northern Finland and measured for PCDD/F and PCB concentrations. Also, a questionnaire about ...
-* LASERi study contains POP concentrations from 1301 children in 1980 and 1277 adults in 2001. For 1259 participants both childhood and aduldhood concentrations available. The children were ages 3-18 years of age in 1980, and have been  subsequently followed up in 1983, 1986, 1989, 1992, 2001, 2007, 2011 and 2020. FFQ data including fish consumption available from 2007. Some adiposity measures are available from all follow-up studies. 
+* LASERI study contains POP concentrations from 1301 children in 1980 and 1277 adults in 2001. For 1259 participants both childhood and aduldhood concentrations available. The children were ages 3-18 years of age in 1980, and have been  subsequently followed up in 1983, 1986, 1989, 1992, 2001, 2007, 2011 and 2020. FFQ data including fish consumption available from 2007. Some adiposity measures are available from all follow-up studies. 
 Information on breastfeeding is available (has the participant themselves been breastfed and for how long). Birth register data on participants' pregnancies available. 
 * The osprey study contains historical and fresh osprey eggs from Finland between 199? and 20??. As a predatory bird eating mostly fish, osprey may be a good indicator of water system pollution.
 
@@ -22,11 +22,11 @@ on breastfeeding has been collected in a retrospective questionnaire in the begi
 * Age-specific dilution factor in children is important for assessing potential health impacts, which occur during a particular sensitive age window. This can be done based on Laseri study and repeated individual samples.
 * Laseri data is also used to estimate correlations between the POP concentration (TEQ?) during a sensitive window with observed health status of the child. What health outcomes are available? Register data on disease and medications, obesity, metabolic syndrome, diabetes, etc. 
 * Laseri data is used to estimate individual body weight and body fat amount trajectories by age. There are several measurements available that may be useful in this. Available body weight and fat measurements: 
-Body weight and BMI: all measurement points
-Impedance/fat%: subsample in 2001
-Waist: 1989 onwards
-Skinfolds: 1980-1992
-Lepsin: 1980-2001 (has been used to derive combinations of waist/height and leptin, correlates with body fat. )
+  * Body weight and BMI: all measurement points
+  * Impedance/fat%: subsample in 2001
+  * Waist: 1989 onwards
+  * Skinfolds: 1980-1992
+  * Leptin: 1980-2001 (has been used to derive combinations of waist/height and leptin, correlates with body fat. )
   * [Finnish growth curves](http://kasvukayrat.fi/etusivu/) are used as priors in individual trajectories.
 
 ## Concentration distributions
