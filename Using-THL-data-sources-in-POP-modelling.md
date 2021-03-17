@@ -45,7 +45,7 @@ The three assumptions are operationalised as follows.
 2. In JAGS, we estimate the log-mean and log-Omega for each congener based on the data >LOQ and assuming multivariate lognormal distribution. If there is a large number of measurements <LOQ (say, more than 25 %), we adjust the log-mean by estimating what the log-mean should be given the log-SD and the fraction of <LOQ. There is a specific function for truncated distributions, but that probably won't help here.
 3. With the adjusted parameters, we make predictions about the measurements that are <LOQ. The expected value of such predicted distribution is used as the value to be imputed.
 
-Use log-converted concentrations and describe them as multinomial normal distribution.
+Use log-converted concentrations and describe them as multivariate normal distribution.
 
 # Modelling technique
 
