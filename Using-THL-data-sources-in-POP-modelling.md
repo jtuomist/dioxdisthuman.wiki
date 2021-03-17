@@ -33,11 +33,17 @@ on breastfeeding has been collected in a retrospective questionnaire in the begi
 
 We estimate concentration distributions of congeners with a lot of measurements below the level of quantification (LOQ). There are two typical approaches, but we attempt something more realistic. The upper-bound approach assumes that if the value cannot be quantified, it equals the quantification limit. The lower-bound approach assumes that the concentration is zero. These are clearly extreme assumptions and produce strange anomalies, which become visible e.g. if you attempt to plot concentration distributions on a log scale.
 
-Our approach assumes that 1) the log-SDs of different congeners are close to each other, 2) the fraction of quantifiable samples truthfully represents the fraction of the concentration distribution that is above the LOQ and 3) the congener profiles of an individual resemble each other, i.e. if other concentrations are high, the unknown concentration is close to LOQ and is they are low, it is closer to zero.
+Our approach is to impute as realistic a value as possible for all measurements <LOQ. Missing values are not allowed in e.g. multivariate normal mvnorm distribution. Therefore, we assume that 
 
-The three assumptions are operationalised as follows. 1) We describe a hyperprior for all POP log-SDs, like a generic  estimate. This is used to describe the congener-specific log-SDs. 2) In JAGS, there is a specific function for truncated distributions. It may directly help to write the code. If that does not work out, we define a distribution of LOQ% using log-SD, log-mean and an error term. Not yet sure how this should be defined mathematically. We may need a combination of a truncated distribution (the actual concentration that was <LOQ follows a multinomial normal distribution with other congeners but must remain <LOQ).
+1. the log-SDs of different congeners are close to each other, 
+2. the fraction of quantifiable samples truthfully represents the fraction of the concentration distribution that is above the LOQ and 
+3. the congener profiles of an individual resemble each other, i.e. if other concentrations are high, the unknown concentration is close to LOQ and is they are low, it is closer to zero.
 
-3) In previous models we have seen that because congener concentrations are correlated, also the concentration means are correlated across realisations. However, it is not clear what is the exact mathematical interpretation here, because the correlation is seen between different realisations. If we then pick one realisation and sample congener concentrations in a population, are those correlated across individuals? Probably not. In any case, there is mvnorm function available that describes a multinomial normal distribution. So it describes situations that we need.
+The three assumptions are operationalised as follows. 
+
+1. We describe a hyperprior for all POP log-SDs, like a generic  estimate. This is used to describe the congener-specific log-SDs. 
+2. In JAGS, we estimate the log-mean and log-Omega for each congener based on the data >LOQ and assuming multivariate lognormal distribution. If there is a large number of measurements <LOQ (say, more than 25 %), we adjust the log-mean by estimating what the log-mean should be given the log-SD and the fraction of <LOQ. There is a specific function for truncated distributions, but that probably won't help here.
+3. With the adjusted parameters, we make predictions about the measurements that are <LOQ. The expected value of such predicted distribution is used as the value to be imputed.
 
 Use log-converted concentrations and describe them as multinomial normal distribution.
 
