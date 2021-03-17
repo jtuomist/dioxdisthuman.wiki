@@ -22,11 +22,11 @@ POP intake is defined in the Ritter et al. model as
 
 where I(t) is the individual POP intake at age t (ng/d), U is a constant for unit conversion, A is the absorbed fraction of the POP, W is body weight (kg), E(y) is a reference daily exposure (ng/kg/d) at year y, and P is a proportionality factor adapting E to younger ages according to [Alcock et al., 2000](https://doi.org/10.1016/S0269-7491(99)00298-5). (Or should we use the EFSA risk assessment modelling instead?)
 
-Reference exposure E(y) should be described parametrically with a few parameters, e.g. E(y)=ay exp(-by), where a reflects the timing of the peak and b reflects the rate of decrease after the peak value. However, we want to make parameters intuitive and use this parametrization in R:
+Reference exposure E(y) should be described parametrically with a few parameters, e.g. 
 
-`E <- function(y, a, b, c) pmax(0,a*b*exp(1)*(y-c+1/b)*exp(-b*(y-c+1/b))),`
+`E(a,b,y) = a*exp(-b*(y-2000)),`
 
-where a is the E(y) at its peak (in ng/kg/d), b is approximately the relative rate of decrease after the peak value (in %/year) and c is the timing of the peak value (in calendar years). The production of the POP starts at c-1/b in this notation. This curve shape does probably not reflect the increasing POP production very well, but that is less important for modelling recent or current concentrations. Also, b is the theoretical relative decreasing rate when y approaches infinity, while the actual relative decreasing rate y years after the production started is b - 1/y. I haven't found an easy way to adjust for that (we could use a simple exponential function after the peak but then it would be easier to go for a stepwise linear function instead).
+where a is exposure level at year 2000, y is calendar year, and b is the rate of decrease in the environment. A previous version assumed an initial increase, but preliminary examination suggested that our data is mostly post-peak and we don't need to worry about non-linear trends in the environment.
 
 #### Iterative model with varying intake (primary choice)
 
@@ -36,14 +36,14 @@ Because the intake varies during years and age in a non-linear and non-monotonou
 
 and with the intake model
 
-`B(i,t,y) = B(t-1) -k*B(t-1) +  U * A * W(i,t-1) * E(y-1,a,b,c) * P(t-1),`
+`B(i,t,y) = B(t-1) -k*B(t-1) +  U * A * W(i,t-1) * E(a,b,y-1) * P(t-1),`
 
 and for 1980 and 2001, there are observations of C:
 
 `C(i,t,y) = B(i,t,y) / M(i,t).`
 
 Only average breast feeding is included here in P. That will require an improved model, because there is data available for individual estimation.
-* These variables will come from data: U, A, W, c, P, M (with some simple fat model).
+* These variables will come from data: U, A, W, P, M (with some simple fat model).
 * The distributions of these variables will be estimated from the model: k, a, P.
 * The dependent observed variable is C.
 
@@ -70,8 +70,8 @@ In summary, we need the following data in the toxicokinetic model.
 * k: elimination constant for each POP. This can also be evaluated in the model, using Ritter et al estimates as priors. Or are there good published k estimates available?
 * W(t): body weight of an individual. Comes from LASERI data. (Do we need average assumptions?)
 * A: absorption fraction for each POP. Typically close to 1, but more precise data is probably available.
-* E(y,a,b,c): reference daily exposure at year y. 
-* a: intake at the peak year c
+* E(a,b,y): reference daily exposure at year y. 
+* a: intake at year 2000
 * b: decrease rate of the exposure
 * P(t): age-specific factor adjusting reference exposure. Should we include breast feeding here? And should we include individual variation of amount of breast feeding? Yes we should, if that makes a difference for conclusions.
 
@@ -83,4 +83,3 @@ There must be a straightforward equation for this. The minimum data is probably 
 
 * R.E. Alcock, A.J. Sweetman, Ching-Yi Juan, K.C. Jones. A generic model of human lifetime exposure to persistent organic contaminants: development and application to PCB-101. Environmental Pollution Volume 110, Issue 2, November 2000, Pages 253-265. https://doi.org/10.1016/S0269-7491(99)00298-5
 * Roland Ritter, Martin Scheringer, Matthew MacLeod, Claudia Moeckel, Kevin C. Jones, and Konrad Hungerbühler. Intrinsic Human Elimination Half-Lives of Polychlorinated Biphenyls Derived from the Temporal Evolution of Cross-Sectional Biomonitoring Data from the United Kingdom. Environ Health Persp Vol. 119, No. 2, 1 February 2011 https://doi.org/10.1289/ehp.1002211
-
